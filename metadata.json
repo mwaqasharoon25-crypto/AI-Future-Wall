@@ -1,0 +1,10 @@
+{
+  "name": "AI Future Wall",
+  "description": "An interactive, inspirational AI experience designed for university open days and careers fairs to help students visualize their future professional selves.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

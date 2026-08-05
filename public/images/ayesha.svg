@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
+  <defs>
+    <!-- Background Office Gradients & Filters -->
+    <linearGradient id="office-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3f4f6"/>
+      <stop offset="40%" stop-color="#e5e7eb"/>
+      <stop offset="100%" stop-color="#d1d5db"/>
+    </linearGradient>
+    <radialGradient id="bokeh-1" cx="30%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokeh-2" cx="80%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Skin Tone Gradients -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5ccb0"/>
+      <stop offset="50%" stop-color="#e8b493"/>
+      <stop offset="100%" stop-color="#d49a75"/>
+    </linearGradient>
+    <radialGradient id="cheek-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e87961" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#e87961" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nose-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Hijab Fabric Gradients -->
+    <linearGradient id="hijab-fabric" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d6c2b1"/>
+      <stop offset="35%" stop-color="#c4b09e"/>
+      <stop offset="70%" stop-color="#b09b88"/>
+      <stop offset="100%" stop-color="#998472"/>
+    </linearGradient>
+    <linearGradient id="hijab-fold-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a6553" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#7a6553" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hijab-fold-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eae0d5" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#c4b09e" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Suit & Clothing Gradients -->
+    <linearGradient id="blazer-fabric" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bfa995"/>
+      <stop offset="50%" stop-color="#aa937f"/>
+      <stop offset="100%" stop-color="#8c7562"/>
+    </linearGradient>
+    <linearGradient id="shirt-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1f1e1d" flood-opacity="0.2"/>
+    </filter>
+    <filter id="blur-bg">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Background Office Scene -->
+  <rect width="800" height="1000" fill="url(#office-bg)"/>
+  
+  <!-- Office Windows & Interior (Soft Bokeh Blur) -->
+  <g filter="url(#blur-bg)" opacity="0.65">
+    <rect x="50" y="50" width="320" height="600" fill="#ffffff" opacity="0.7"/>
+    <rect x="420" y="50" width="330" height="600" fill="#ffffff" opacity="0.5"/>
+    <line x1="370" y1="0" x2="370" y2="700" stroke="#9ca3af" stroke-width="12"/>
+    <rect x="100" y="400" width="200" height="250" fill="#a7f3d0" opacity="0.4"/> <!-- Plant hint -->
+    <circle cx="200" cy="180" r="120" fill="url(#bokeh-1)"/>
+    <circle cx="600" cy="280" r="150" fill="url(#bokeh-2)"/>
+  </g>
+
+  <!-- Main Character Group -->
+  <g filter="url(#soft-shadow)">
+    <!-- Back Hijab Drape & Shoulders Shadow -->
+    <path d="M 160 1000 C 160 700 240 600 400 600 C 560 600 640 700 640 1000 Z" fill="#6b5646" opacity="0.3"/>
+
+    <!-- Blazer Body -->
+    <path d="M 140 1000 C 140 720 220 650 400 650 C 580 650 660 720 660 1000 Z" fill="url(#blazer-fabric)"/>
+    
+    <!-- Inner White Top -->
+    <path d="M 330 650 L 400 780 L 470 650 Z" fill="url(#shirt-white)"/>
+    <path d="M 340 650 C 370 700 430 700 460 650 Z" fill="#e2e8f0"/>
+
+    <!-- Blazer Lapels & Seams -->
+    <path d="M 230 660 L 330 780 L 290 1000" fill="none" stroke="#7a6452" stroke-width="3"/>
+    <path d="M 570 660 L 470 780 L 510 1000" fill="none" stroke="#7a6452" stroke-width="3"/>
+    <path d="M 230 660 L 330 780 L 360 1000" fill="url(#blazer-fabric)" stroke="#8c7562" stroke-width="2"/>
+    <path d="M 570 660 L 470 780 L 440 1000" fill="url(#blazer-fabric)" stroke="#8c7562" stroke-width="2"/>
+
+    <!-- Draped Hijab over Shoulder & Chest -->
+    <path d="M 200 420 C 160 600 240 850 360 880 C 480 880 620 750 600 420 Z" fill="url(#hijab-fabric)"/>
+    <!-- Hijab Folds & Flow Lines -->
+    <path d="M 240 500 C 260 680 340 820 440 800 C 540 780 570 600 560 500" fill="none" stroke="url(#hijab-fold-dark)" stroke-width="8"/>
+    <path d="M 260 520 C 280 660 360 780 430 760" fill="none" stroke="url(#hijab-fold-light)" stroke-width="4"/>
+    <path d="M 340 720 C 420 840 520 760 570 640" fill="none" stroke="url(#hijab-fold-dark)" stroke-width="6"/>
+
+    <!-- Neck Skin -->
+    <path d="M 340 460 C 340 550 460 550 460 460 Z" fill="url(#skin-base)"/>
+    <!-- Neck Shadow from Hijab -->
+    <path d="M 330 450 C 360 490 440 490 470 450 C 450 470 350 470 330 450 Z" fill="#9e6949" opacity="0.4"/>
+
+    <!-- Head / Face Structure -->
+    <!-- Base Head Oval -->
+    <ellipse cx="400" cy="360" rx="105" ry="135" fill="url(#skin-base)"/>
+    
+    <!-- Cheek Blush -->
+    <circle cx="330" cy="380" r="45" fill="url(#cheek-blush)"/>
+    <circle cx="470" cy="380" r="45" fill="url(#cheek-blush)"/>
+
+    <!-- Inner Hijab Frame around Face -->
+    <!-- Smooth elegant wrap around forehead and cheeks -->
+    <path d="M 285 340 C 285 200 515 200 515 340 C 515 420 495 500 400 510 C 305 500 285 420 285 340 Z" fill="none" stroke="url(#hijab-fabric)" stroke-width="50" stroke-linejoin="round"/>
+    <path d="M 290 340 C 290 210 510 210 510 340 C 510 415 490 485 400 495 C 310 485 290 415 290 340 Z" fill="none" stroke="#7a6553" stroke-width="6" opacity="0.5"/>
+
+    <!-- Dark Hair Peak under Hijab -->
+    <path d="M 370 242 Q 400 236 430 242 C 420 255 380 255 370 242 Z" fill="#1c1917"/>
+
+    <!-- Eyebrows (Softly Arched, Dark Brown) -->
+    <path d="M 325 315 Q 355 300 375 312" stroke="#2d1d13" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M 425 312 Q 445 300 475 315" stroke="#2d1d13" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Eyes (Warm Brown Almond Shaped) -->
+    <!-- Left Eye -->
+    <g>
+      <path d="M 325 338 Q 350 326 375 338 Q 350 350 325 338 Z" fill="#ffffff"/>
+      <ellipse cx="350" cy="338" rx="12" ry="11" fill="#3b2314"/>
+      <ellipse cx="350" cy="338" rx="6" ry="6" fill="#0f0905"/>
+      <circle cx="354" cy="334" r="3.5" fill="#ffffff"/>
+      <path d="M 322 336 Q 350 324 378 336" stroke="#1c1917" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Eyelashes -->
+      <path d="M 368 328 Q 375 322 378 332" stroke="#1c1917" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- Right Eye -->
+    <g>
+      <path d="M 425 338 Q 450 326 475 338 Q 450 350 425 338 Z" fill="#ffffff"/>
+      <ellipse cx="450" cy="338" rx="12" ry="11" fill="#3b2314"/>
+      <ellipse cx="450" cy="338" rx="6" ry="6" fill="#0f0905"/>
+      <circle cx="454" cy="334" r="3.5" fill="#ffffff"/>
+      <path d="M 422 336 Q 450 324 478 336" stroke="#1c1917" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Eyelashes -->
+      <path d="M 468 328 Q 475 322 478 332" stroke="#1c1917" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- Nose (Refined & Soft Shaded) -->
+    <path d="M 400 330 L 396 375 Q 400 382 404 375 Z" fill="url(#nose-highlight)"/>
+    <path d="M 394 375 C 394 384 406 384 406 375" stroke="#b87a56" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M 386 378 Q 392 383 397 380" stroke="#b87a56" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 414 378 Q 408 383 403 380" stroke="#b87a56" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Lips (Warm Soft Rose Pink Smile) -->
+    <g>
+      <!-- Upper Lip -->
+      <path d="M 362 422 Q 382 414 400 418 Q 418 414 438 422 Q 400 428 362 422 Z" fill="#c4645a"/>
+      <!-- Lower Lip -->
+      <path d="M 364 423 Q 400 442 436 423 Q 400 428 364 423 Z" fill="#d9776c"/>
+      <!-- Lip Highlight -->
+      <ellipse cx="400" cy="430" rx="14" ry="4" fill="#ffffff" opacity="0.3"/>
+      <!-- Lip Center Line -->
+      <path d="M 360 422 Q 400 427 440 422" stroke="#8a372f" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Professional Title Card Overlay -->
+  <rect x="50" y="880" width="700" height="80" rx="16" fill="#18181b" fill-opacity="0.9" stroke="#3f3f46" stroke-width="1.5"/>
+  <text x="80" y="924" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="22" fill="#f4f4f5" letter-spacing="1">AYESHA • LEAD AI &amp; DATA ENGINEER</text>
+  <text x="80" y="948" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="14" fill="#a1a1aa">Riphah AI Innovation Center • Class of 2032</text>
+</svg>
