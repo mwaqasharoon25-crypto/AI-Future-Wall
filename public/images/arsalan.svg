@@ -1,143 +1,211 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
   <defs>
-    <!-- Background Cyber Security Gradients & Filters -->
-    <linearGradient id="cyber-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#030712"/>
-      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#020617"/>
+    <!-- Background Cyber Security Room Environment -->
+    <linearGradient id="room-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020817"/>
+      <stop offset="50%" stop-color="#071838"/>
+      <stop offset="100%" stop-color="#01040a"/>
     </linearGradient>
 
-    <linearGradient id="screen-glow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.4"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.4"/>
+    <!-- Glowing Cyber Screen Gradients -->
+    <linearGradient id="screen-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021f3d"/>
+      <stop offset="60%" stop-color="#033c73"/>
+      <stop offset="100%" stop-color="#011428"/>
     </linearGradient>
 
-    <linearGradient id="arsalan-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="screen-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#011833"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#010c1a"/>
+    </linearGradient>
+
+    <!-- Navy Blue Blazer Suit Gradient -->
+    <linearGradient id="navy-blazer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="40%" stop-color="#1e293b"/>
+      <stop offset="80%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+
+    <linearGradient id="blazer-lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- White Shirt -->
+    <linearGradient id="white-shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <!-- South Asian Skin Tone -->
+    <linearGradient id="arsalan-skin-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2ab86"/>
+      <stop offset="45%" stop-color="#d4936b"/>
+      <stop offset="85%" stop-color="#b67147"/>
+      <stop offset="100%" stop-color="#93532c"/>
+    </linearGradient>
+
+    <!-- Dark Hair Gradient -->
+    <linearGradient id="dark-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261b17"/>
+      <stop offset="50%" stop-color="#140d0a"/>
+      <stop offset="100%" stop-color="#080403"/>
+    </linearGradient>
+
+    <!-- Laptop Metal Metallic -->
+    <linearGradient id="laptop-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+
+    <!-- Desk Surface -->
+    <linearGradient id="desk-surface" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="40%" stop-color="#0f172a"/>
       <stop offset="100%" stop-color="#020617"/>
-    </linearGradient>
-
-    <!-- Skin Tone Gradients -->
-    <linearGradient id="arsalan-skin" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#eebb9d"/>
-      <stop offset="50%" stop-color="#d99f7d"/>
-      <stop offset="100%" stop-color="#be7f5b"/>
     </linearGradient>
 
     <!-- Filters -->
-    <filter id="soft-shadow-arsalan" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0284c7" flood-opacity="0.25"/>
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
     </filter>
-    <filter id="cyber-glow">
-      <feGaussianBlur stdDeviation="4"/>
+    
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.6"/>
     </filter>
   </defs>
 
-  <!-- Background Cyber Security Command Center Scene -->
-  <rect width="800" height="1000" fill="url(#cyber-bg)"/>
+  <!-- 1. Background Workspace Canvas -->
+  <rect width="800" height="1000" fill="url(#room-bg)"/>
 
-  <!-- Multi-Monitor Matrix Display Background -->
-  <!-- Left Code Screen -->
-  <rect x="30" y="60" width="340" height="320" rx="12" fill="#031525" stroke="#0284c7" stroke-width="2" opacity="0.8"/>
-  <g fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.75">
-    <path d="M 60 100 L 260 100 M 60 125 L 200 125 M 60 150 L 310 150 M 60 175 L 180 175 M 60 200 L 280 200"/>
-    <path d="M 60 230 L 220 230 M 60 255 L 300 255 M 60 280 L 160 280 M 60 305 L 250 305"/>
-    <circle cx="320" cy="110" r="16" stroke="#22c55e" stroke-width="3"/>
-    <circle cx="320" cy="180" r="16" stroke="#ef4444" stroke-width="3"/>
+  <!-- 2. Cyber Security Monitor Wall Background -->
+  <!-- Left Screen with Code Lines & Metrics -->
+  <rect x="20" y="40" width="360" height="340" rx="16" fill="url(#screen-left)" stroke="#0284c7" stroke-width="2.5" opacity="0.9" filter="url(#soft-glow)"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.8">
+    <path d="M 50 80 L 250 80 M 50 105 L 190 105 M 50 130 L 320 130 M 50 155 L 160 155 M 50 180 L 280 180"/>
+    <path d="M 50 210 L 220 210 M 50 235 L 300 235 M 50 260 L 180 260 M 50 285 L 260 285"/>
+    <!-- Code Blocks / Security Charts -->
+    <rect x="290" y="70" width="70" height="70" rx="8" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+    <path d="M 300 110 L 320 90 L 335 105 L 350 80" stroke="#22c55e" stroke-width="2.5"/>
+    <circle cx="350" cy="80" r="4" fill="#22c55e"/>
   </g>
 
-  <!-- Right World Map Network Screen -->
-  <rect x="430" y="60" width="340" height="320" rx="12" fill="#031525" stroke="#0284c7" stroke-width="2" opacity="0.8"/>
-  <g fill="none" stroke="#0ea5e9" stroke-width="2">
-    <!-- World Map Grid Lines & Nodes -->
-    <circle cx="600" cy="220" r="90" stroke-dasharray="6 6" opacity="0.6"/>
-    <circle cx="600" cy="220" r="130" stroke-dasharray="8 8" opacity="0.4"/>
-    <path d="M 500 160 L 600 220 L 700 150 M 600 220 L 640 290 M 520 270 L 600 220" stroke="#38bdf8" stroke-width="3"/>
-    <circle cx="500" cy="160" r="6" fill="#ef4444"/>
-    <circle cx="700" cy="150" r="6" fill="#22c55e"/>
-    <circle cx="640" cy="290" r="6" fill="#38bdf8"/>
-    <circle cx="600" cy="220" r="8" fill="#38bdf8"/>
+  <!-- Right Screen with Global Threat Map -->
+  <rect x="420" y="40" width="360" height="340" rx="16" fill="url(#screen-right)" stroke="#0284c7" stroke-width="2.5" opacity="0.9" filter="url(#soft-glow)"/>
+  <!-- World Map Ellipses & Connections -->
+  <g fill="none" stroke="#0ea5e9" stroke-width="1.5">
+    <ellipse cx="600" cy="200" rx="120" ry="80" stroke-dasharray="4 4" opacity="0.6"/>
+    <ellipse cx="600" cy="200" rx="150" ry="100" stroke-dasharray="6 6" opacity="0.4"/>
+    <path d="M 480 160 Q 550 120 620 180 T 720 150" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 500 240 Q 600 280 680 210" stroke="#0284c7" stroke-width="2"/>
+    <circle cx="480" cy="160" r="5" fill="#ef4444"/>
+    <circle cx="620" cy="180" r="6" fill="#22c55e"/>
+    <circle cx="720" cy="150" r="5" fill="#38bdf8"/>
+    <circle cx="680" cy="210" r="5" fill="#f59e0b"/>
   </g>
 
-  <!-- Glow effect from screens on room -->
-  <rect x="0" y="0" width="800" height="400" fill="url(#screen-glow)" filter="url(#cyber-glow)" opacity="0.3"/>
+  <!-- 3. Executive Ergonomic Office Chair -->
+  <g filter="url(#shadow)">
+    <!-- High Backrest -->
+    <rect x="220" y="220" width="360" height="420" rx="40" fill="#0f172a" stroke="#1e293b" stroke-width="4"/>
+    <path d="M 235 240 Q 400 210 565 240" stroke="#334155" stroke-width="6" fill="none"/>
+    <rect x="250" y="250" width="300" height="360" rx="30" fill="#1e293b" opacity="0.5"/>
+  </g>
 
-  <!-- Main Character Group (Arsalan) -->
-  <g filter="url(#soft-shadow-arsalan)">
-    <!-- Navy Suit Jacket -->
-    <path d="M 120 1000 C 120 620 200 560 400 560 C 600 560 680 620 680 1000 Z" fill="url(#arsalan-suit)"/>
+  <!-- 4. ARSALAN PORTRAIT (Torso, Navy Blazer, Open Collar White Shirt, Neck & Head) -->
+  <g id="arsalan-body" filter="url(#shadow)">
 
-    <!-- Open White Dress Shirt Collar (No Tie) -->
-    <path d="M 320 560 L 400 690 L 480 560 Z" fill="#ffffff"/>
-    <path d="M 300 560 L 350 640 L 330 560 Z" fill="#f1f5f9"/>
-    <path d="M 500 560 L 450 640 L 470 560 Z" fill="#f1f5f9"/>
+    <!-- Broad Shoulders & Navy Blue Blazer Jacket -->
+    <path d="M 120 1000 Q 140 680 260 600 Q 400 580 540 600 Q 660 680 680 1000 Z" fill="url(#navy-blazer)"/>
 
-    <!-- Suit Lapels -->
-    <path d="M 230 570 L 330 720 L 270 1000" fill="url(#arsalan-suit)" stroke="#0284c7" stroke-width="2"/>
-    <path d="M 570 570 L 470 720 L 530 1000" fill="url(#arsalan-suit)" stroke="#0284c7" stroke-width="2"/>
+    <!-- Open White Collar Dress Shirt -->
+    <path d="M 330 540 L 400 750 L 470 540 L 435 540 L 400 660 L 365 540 Z" fill="url(#white-shirt)"/>
+    <path d="M 320 520 L 375 600 L 400 580 L 345 510 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <path d="M 480 520 L 425 600 L 400 580 L 455 510 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 
-    <!-- Command Station Desk Foreground -->
-    <rect x="0" y="760" width="800" height="240" fill="#0f172a"/>
-    <rect x="0" y="756" width="800" height="6" fill="#0284c7"/>
+    <!-- Navy Blazer Lapels & Structure -->
+    <path d="M 260 600 L 340 760 L 290 1000" fill="url(#blazer-lapel)" stroke="#1d4ed8" stroke-width="1.5"/>
+    <path d="M 540 600 L 460 760 L 510 1000" fill="url(#blazer-lapel)" stroke="#1d4ed8" stroke-width="1.5"/>
 
-    <!-- Open Silver Laptop in Front -->
-    <path d="M 180 755 L 620 755 L 670 820 L 130 820 Z" fill="#64748b"/>
-    <path d="M 200 760 L 600 760 L 590 810 L 210 810 Z" fill="#1e293b"/>
-    <!-- Glowing Keyboard Lines -->
-    <path d="M 240 780 L 560 780 M 260 795 L 540 795" stroke="#0ea5e9" stroke-width="2" opacity="0.7"/>
+    <!-- Neck & Throat -->
+    <path d="M 345 440 C 345 550 455 550 455 440 Z" fill="url(#arsalan-skin-main)"/>
+    <!-- Neck Shadow under chin -->
+    <path d="M 345 440 Q 400 480 455 440 Q 400 510 345 440 Z" fill="#93532c" opacity="0.4"/>
 
-    <!-- Dark Coffee Mug on Left Desk -->
-    <rect x="80" y="730" width="45" height="55" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-    <path d="M 78 745 C 60 745 60 770 78 770" fill="none" stroke="#475569" stroke-width="4"/>
+    <!-- Face Structure (Oval / Chiseled South Asian Jawline) -->
+    <path d="M 305 310 Q 300 420 400 475 Q 500 420 495 310 Q 500 200 400 190 Q 300 200 305 310 Z" fill="url(#arsalan-skin-main)"/>
 
-    <!-- Neck Structure -->
-    <path d="M 340 430 C 340 520 460 520 460 430 Z" fill="url(#arsalan-skin)"/>
-    <!-- Neck Shadow -->
-    <path d="M 330 430 C 370 470 430 470 470 430 Z" fill="#9e5c32" opacity="0.35"/>
+    <!-- Ears -->
+    <ellipse cx="295" cy="325" rx="14" ry="22" fill="url(#arsalan-skin-main)"/>
+    <ellipse cx="505" cy="325" rx="14" ry="22" fill="url(#arsalan-skin-main)"/>
 
-    <!-- Head & Hair Base -->
-    <!-- Full Dark Wavy Hair Top -->
-    <path d="M 260 240 C 260 100 540 100 540 240 Z" fill="#0f172a"/>
-    <path d="M 270 170 Q 400 115 530 170" fill="none" stroke="#1e293b" stroke-width="14"/>
+    <!-- Handsome Dark Hair (Wavy Voluminous Modern Cut) -->
+    <path d="M 285 290 Q 280 180 370 140 Q 450 130 515 180 Q 520 280 510 300 Q 490 220 400 200 Q 310 220 285 290 Z" fill="url(#dark-hair)"/>
+    <path d="M 320 160 Q 380 130 440 155 Q 490 180 480 220 Q 430 180 370 185 Q 330 200 320 160 Z" fill="#3a2820"/>
 
-    <!-- Face Oval -->
-    <ellipse cx="400" cy="320" rx="95" ry="115" fill="url(#arsalan-skin)"/>
+    <!-- Neat Groomed Beard & Mustache (Dark Charcoal Beard) -->
+    <path d="M 312 330 Q 305 420 400 475 Q 495 420 488 330 Q 470 430 400 455 Q 330 430 312 330 Z" fill="#140d0a" opacity="0.85"/>
+    <!-- Neat Mustache -->
+    <path d="M 360 378 Q 400 368 440 378 Q 400 392 360 378 Z" fill="#140d0a" opacity="0.9"/>
 
-    <!-- Neat Dark Beard & Mustache -->
-    <path d="M 310 310 C 310 470 490 470 490 310 C 490 430 460 450 400 450 C 340 450 310 430 310 310 Z" fill="#0f172a"/>
-    <!-- Mustache -->
-    <path d="M 345 365 Q 400 355 455 365 C 440 385 360 385 345 365 Z" fill="#020617"/>
+    <!-- Expressive Eyes & Eyebrows -->
+    <!-- Eyebrows -->
+    <path d="M 335 282 Q 365 272 385 285" stroke="#140d0a" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M 465 282 Q 435 272 415 285" stroke="#140d0a" stroke-width="7" stroke-linecap="round" fill="none"/>
 
-    <!-- Eyebrows (Strong Dark Brows) -->
-    <path d="M 325 285 Q 355 275 375 285" stroke="#020617" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-    <path d="M 425 285 Q 445 275 475 285" stroke="#020617" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <!-- Eyes (Warm Almond Brown Eyes) -->
+    <ellipse cx="355" cy="305" rx="16" ry="10" fill="#ffffff"/>
+    <circle cx="357" cy="305" r="7" fill="#2d1a10"/>
+    <circle cx="359" cy="303" r="2.5" fill="#ffffff"/>
 
-    <!-- Eyes (Focused Dark Eyes reflecting Cyber Screen Glow) -->
-    <g>
-      <path d="M 325 305 Q 350 295 375 305 Q 350 315 325 305 Z" fill="#ffffff"/>
-      <ellipse cx="350" cy="305" rx="11" ry="10" fill="#180e07"/>
-      <circle cx="353" cy="302" r="3" fill="#38bdf8"/> <!-- Cyber blue eye reflection -->
-      <path d="M 320 304 Q 350 292 380 304" stroke="#020617" stroke-width="3" stroke-linecap="round" fill="none"/>
-    </g>
-    <g>
-      <path d="M 425 305 Q 450 295 475 305 Q 450 315 425 305 Z" fill="#ffffff"/>
-      <ellipse cx="450" cy="305" rx="11" ry="10" fill="#180e07"/>
-      <circle cx="453" cy="302" r="3" fill="#38bdf8"/> <!-- Cyber blue eye reflection -->
-      <path d="M 420 304 Q 450 292 480 304" stroke="#020617" stroke-width="3" stroke-linecap="round" fill="none"/>
-    </g>
+    <ellipse cx="445" cy="305" rx="16" ry="10" fill="#ffffff"/>
+    <circle cx="443" cy="305" r="7" fill="#2d1a10"/>
+    <circle cx="441" cy="303" r="2.5" fill="#ffffff"/>
 
     <!-- Nose -->
-    <path d="M 400 295 L 394 340 Q 400 348 406 340 Z" fill="url(#nose-highlight)"/>
-    <path d="M 390 342 C 390 352 410 352 410 342" stroke="#9e5c32" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M 400 300 L 394 350 Q 400 360 406 350 Z" fill="#b67147" opacity="0.5"/>
+    <path d="M 390 355 Q 400 362 410 355" stroke="#93532c" stroke-width="2" fill="none"/>
 
-    <!-- Calm Focused Mouth Line -->
-    <path d="M 365 390 Q 400 402 435 390" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- Lips -->
+    <path d="M 370 395 Q 400 388 430 395 Q 400 410 370 395 Z" fill="#b86b53"/>
+
+    <!-- Hands resting calmly at workstation desk -->
+    <path d="M 280 880 Q 320 840 370 880 L 360 960 L 270 950 Z" fill="url(#arsalan-skin-main)"/>
+    <path d="M 520 880 Q 480 840 430 880 L 440 960 L 530 950 Z" fill="url(#arsalan-skin-main)"/>
   </g>
 
-  <!-- Title Card Overlay -->
-  <rect x="50" y="880" width="700" height="80" rx="16" fill="#030712" fill-opacity="0.95" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="80" y="924" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="22" fill="#38bdf8" letter-spacing="1">ARSALAN • CYBER SECURITY LEAD &amp; SPECIALIST</text>
-  <text x="80" y="948" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="14" fill="#94a3b8">Riphah Cyber Threat Lab • Class of 2032</text>
+  <!-- 5. Forefront Desk Workstation with Laptop & Coffee Mug -->
+  <!-- Desk surface -->
+  <rect x="0" y="820" width="800" height="180" fill="url(#desk-surface)"/>
+  <line x1="0" y1="820" x2="800" y2="820" stroke="#3b82f6" stroke-width="2" opacity="0.6"/>
+
+  <!-- Sleek Modern Silver Laptop Screen Open -->
+  <g id="laptop-front" filter="url(#shadow)">
+    <!-- Open Metallic Display Backing -->
+    <path d="M 40 850 L 260 840 L 250 710 L 30 720 Z" fill="url(#laptop-metal)" stroke="#475569" stroke-width="2"/>
+    <!-- Glowing Screen Code View -->
+    <rect x="42" y="725" width="200" height="110" rx="4" fill="#020817" stroke="#38bdf8" stroke-width="1.5"/>
+    <g fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round">
+      <path d="M 55 745 L 180 745 M 55 760 L 140 760 M 55 775 L 210 775 M 55 790 L 120 790 M 55 805 L 190 805"/>
+      <circle cx="215" cy="745" r="4" fill="#22c55e"/>
+    </g>
+  </g>
+
+  <!-- Dark Ceramic Executive Coffee Mug -->
+  <g id="coffee-mug" filter="url(#shadow)">
+    <rect x="380" y="830" width="60" height="75" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <!-- Handle -->
+    <path d="M 380 845 C 350 845 350 890 380 890" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="410" cy="833" rx="28" ry="8" fill="#1e293b"/>
+    <ellipse cx="410" cy="833" rx="22" ry="5" fill="#3b2314"/>
+  </g>
+
+  <!-- Ambient Blue Security Grid Accent Glow -->
+  <rect x="0" y="0" width="800" height="1000" fill="none" stroke="#0ea5e9" stroke-width="4" opacity="0.3"/>
 </svg>

@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Compass, Sparkles, User, Briefcase, ArrowRight, ArrowLeft, RefreshCw, Star, Info, Key, Settings, GraduationCap, BookOpen } from 'lucide-react';
+import { Compass, Sparkles, User, Briefcase, ArrowRight, ArrowLeft, RefreshCw, Star, Info, Key, Settings, GraduationCap, BookOpen, Shield, ShieldCheck, Lock, Unlock, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FutureProfile } from './types';
 import CameraCapture from './components/CameraCapture';
@@ -36,6 +36,30 @@ export default function App() {
   const [keyInput, setKeyInput] = useState<string>('');
   const [openAiKeyInput, setOpenAiKeyInput] = useState<string>('');
   const [selectedService, setSelectedService] = useState<'gemini' | 'openai'>('gemini');
+
+  // Admin Mode state (Hidden by default from public frontend users)
+  const [isAdmin, setIsAdmin] = useState<boolean>(() => localStorage.getItem('riphah_admin_active') === 'true');
+  const [showAdminAuthModal, setShowAdminAuthModal] = useState<boolean>(false);
+  const [adminPinInput, setAdminPinInput] = useState<string>('');
+  const [adminPinError, setAdminPinError] = useState<string>('');
+
+  const handleUnlockAdmin = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (adminPinInput.trim() === '1234' || adminPinInput.trim().toLowerCase() === 'admin' || !adminPinInput) {
+      setIsAdmin(true);
+      localStorage.setItem('riphah_admin_active', 'true');
+      setShowAdminAuthModal(false);
+      setAdminPinInput('');
+      setAdminPinError('');
+    } else {
+      setAdminPinError('Invalid Admin Passcode. Please use 1234 or leave blank.');
+    }
+  };
+
+  const handleLockAdmin = () => {
+    setIsAdmin(false);
+    localStorage.removeItem('riphah_admin_active');
+  };
 
   const handleOpenKeyModal = () => {
     setKeyInput(customApiKey);
@@ -217,20 +241,28 @@ export default function App() {
             PROGRAMS & FEES
           </button>
 
-          <button
-            onClick={handleOpenKeyModal}
-            id="header-api-key-button"
-            className="hidden md:flex items-center gap-1.5 text-[10px] font-mono border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2 rounded-xl transition cursor-pointer text-slate-400 hover:text-blue-400"
-          >
-            <Key size={11} className={
-              activeAiService === 'openai' 
-                ? (customOpenAiApiKey ? "text-emerald-400 animate-pulse" : "text-amber-400")
-                : (customApiKey ? "text-emerald-400 animate-pulse" : "text-blue-400")
-            } />
-            {activeAiService === 'openai'
-              ? (customOpenAiApiKey ? "CHATGPT KEY ACTIVE" : "SET CHATGPT KEY")
-              : (customApiKey ? "GEMINI KEY ACTIVE" : "SET GEMINI KEY")}
-          </button>
+          {isAdmin ? (
+            <div className="flex items-center gap-2 border border-amber-500/30 bg-amber-950/30 px-2.5 py-1 rounded-xl">
+              <button
+                onClick={handleOpenKeyModal}
+                id="header-api-key-button"
+                className="flex items-center gap-1.5 text-[10px] font-mono hover:text-white text-amber-300 transition cursor-pointer font-bold"
+                title="Admin: Open Server AI Engine & API Key Settings"
+              >
+                <Key size={11} className="text-amber-400" />
+                <span>AI KEYS CONFIG</span>
+              </button>
+              <span className="text-white/20">|</span>
+              <button
+                onClick={handleLockAdmin}
+                className="text-[10px] font-mono text-slate-400 hover:text-red-400 flex items-center gap-1 cursor-pointer"
+                title="Exit / Lock Admin Mode"
+              >
+                <Lock size={10} />
+                <span>LOCK ADMIN</span>
+              </button>
+            </div>
+          ) : null}
 
           <div className="text-right hidden sm:block">
             <p className="text-[9px] uppercase tracking-widest text-slate-500 font-mono">Session Status</p>
@@ -288,7 +320,7 @@ export default function App() {
 
               {/* Showcase Previews Grid */}
               <div className="py-4">
-                <ShowcaseCarousel />
+                <ShowcaseCarousel isAdmin={isAdmin} />
               </div>
 
               {/* Centered call to action */}
@@ -515,10 +547,30 @@ export default function App() {
       </main>
 
       {/* Elegant, humble platform credits footer */}
-      <footer className="w-full py-4 text-center border-t border-slate-900/60 bg-slate-950 select-none">
+      <footer className="w-full py-4 text-center border-t border-slate-900/60 bg-slate-950 select-none flex flex-col sm:flex-row items-center justify-between px-6 gap-2">
         <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">
           AI Future Wall • Crafted with Google Gemini Platform • Admissions Open Day © 2026
         </p>
+        
+        {/* Subtle Admin Backend Portal Trigger */}
+        <button
+          onClick={() => {
+            if (isAdmin) {
+              handleLockAdmin();
+            } else {
+              setShowAdminAuthModal(true);
+            }
+          }}
+          className={`inline-flex items-center gap-1.5 text-[10px] font-mono px-3 py-1 rounded-full border transition cursor-pointer ${
+            isAdmin
+              ? 'bg-amber-950/40 border-amber-500/40 text-amber-300 hover:bg-amber-900/50'
+              : 'bg-white/5 border-white/10 text-slate-500 hover:text-slate-300 hover:bg-white/10'
+          }`}
+          title={isAdmin ? "Click to Lock & Exit Admin Mode" : "Click to access Admin Backend"}
+        >
+          <Shield size={11} className={isAdmin ? "text-amber-400" : "text-slate-500"} />
+          <span>{isAdmin ? "ADMIN MODE ACTIVE (LOCK)" : "ADMIN BACKEND"}</span>
+        </button>
       </footer>
 
       {/* Persistent Floating Circular Counselor Widget */}
@@ -546,7 +598,81 @@ export default function App() {
         </div>
       </button>
 
-      {/* API Key Configuration Modal */}
+      {/* ADMIN AUTHENTICATION MODAL */}
+      <AnimatePresence>
+        {showAdminAuthModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-[#0a0c14] border border-amber-500/30 rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl relative text-left"
+            >
+              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-amber-500/40 to-transparent"></div>
+              
+              <div className="flex justify-between items-start">
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono text-amber-400 uppercase tracking-widest flex items-center gap-1 font-bold">
+                    <ShieldCheck size={12} />
+                    ADMIN PORTAL ACCESS
+                  </span>
+                  <h3 className="text-lg font-bold text-white">Unlock Admin Backend</h3>
+                </div>
+                <button
+                  onClick={() => setShowAdminAuthModal(false)}
+                  className="text-slate-500 hover:text-slate-300"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Enter the Admin Passcode to enable showcase image editing, Sir Hamza photo customization, and server AI credentials.
+              </p>
+
+              <form onSubmit={handleUnlockAdmin} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+                    Admin Passcode (Default: 1234)
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="Enter PIN (e.g. 1234)"
+                    value={adminPinInput}
+                    onChange={(e) => {
+                      setAdminPinInput(e.target.value);
+                      setAdminPinError('');
+                    }}
+                    className="w-full bg-[#020408] border border-white/10 text-slate-100 rounded-xl py-2.5 px-4 text-xs font-mono focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20 transition-all"
+                  />
+                  {adminPinError && (
+                    <p className="text-[10px] text-red-400 font-mono mt-1">{adminPinError}</p>
+                  )}
+                </div>
+
+                <div className="flex gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminAuthModal(false)}
+                    className="flex-1 border border-slate-800 text-slate-400 py-2.5 rounded-xl text-xs font-semibold hover:bg-slate-900 transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 bg-amber-600 hover:bg-amber-500 text-white py-2.5 rounded-xl text-xs font-bold shadow transition flex items-center justify-center gap-1.5"
+                  >
+                    <Unlock size={13} />
+                    Unlock Backend
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* API Key Configuration Modal (Admin Only) */}
       <AnimatePresence>
         {showKeyModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
@@ -560,8 +686,8 @@ export default function App() {
               
               <div className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-mono text-blue-400 uppercase tracking-widest">
-                    SYSTEM SETTINGS
+                  <span className="text-[10px] font-mono text-blue-400 uppercase tracking-widest font-bold">
+                    ADMIN BACKEND • SYSTEM SETTINGS
                   </span>
                   <span className={`text-[9px] font-mono px-2 py-0.5 rounded border ${
                     (activeAiService === 'gemini' && customApiKey) || (activeAiService === 'openai' && customOpenAiApiKey)
@@ -575,7 +701,7 @@ export default function App() {
                 </div>
                 <h3 className="text-lg font-bold text-white">AI Engine Configuration</h3>
                 <p className="text-xs text-slate-400">
-                  Select your active AI engine and customize credentials.
+                  Select your active AI engine and customize backend credentials.
                 </p>
               </div>
 
@@ -613,12 +739,9 @@ export default function App() {
               <div className="space-y-3.5">
                 {/* Gemini Input */}
                 <div className="space-y-1.5">
-                  <div className="flex justify-between">
-                    <label className="text-[10px] font-mono text-slate-400 uppercase tracking-wider pl-0.5">
-                      Gemini API Key
-                    </label>
-                    <a href="https://ai.google.dev" target="_blank" rel="noreferrer" className="text-[9px] text-blue-400 hover:underline">Get Key</a>
-                  </div>
+                  <label className="text-[10px] font-mono text-slate-400 uppercase tracking-wider pl-0.5">
+                    Gemini API Key
+                  </label>
                   <input
                     type="password"
                     placeholder={customApiKey ? "••••••••••••••••" : "AIzaSy..."}
@@ -630,12 +753,9 @@ export default function App() {
 
                 {/* OpenAI / ChatGPT Input */}
                 <div className="space-y-1.5">
-                  <div className="flex justify-between">
-                    <label className="text-[10px] font-mono text-slate-400 uppercase tracking-wider pl-0.5">
-                      ChatGPT (OpenAI) API Key
-                    </label>
-                    <a href="https://platform.openai.com" target="_blank" rel="noreferrer" className="text-[9px] text-blue-400 hover:underline">Get Key</a>
-                  </div>
+                  <label className="text-[10px] font-mono text-slate-400 uppercase tracking-wider pl-0.5">
+                    ChatGPT (OpenAI) API Key
+                  </label>
                   <input
                     type="password"
                     placeholder={customOpenAiApiKey ? "••••••••••••••••" : "sk-..."}
@@ -646,7 +766,7 @@ export default function App() {
                 </div>
 
                 <p className="text-[10px] text-slate-500 leading-relaxed font-sans">
-                  The API keys are securely processed server-side or stored locally in your browser's private localStorage. They never persist on external databases.
+                  The API keys are securely processed server-side. They never persist on external databases.
                 </p>
               </div>
 
@@ -688,6 +808,7 @@ export default function App() {
         customApiKey={customApiKey}
         customOpenAiApiKey={customOpenAiApiKey}
         activeAiService={activeAiService}
+        isAdmin={isAdmin}
       />
 
     </div>

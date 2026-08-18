@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Sparkles, Edit3, Upload, Image as ImageIcon, RotateCcw, Check, X, Camera, RefreshCw, Link as LinkIcon, Loader2 } from 'lucide-react';
+import { Sparkles, Edit3, Upload, Image as ImageIcon, RotateCcw, Check, X, Camera, RefreshCw, Link as LinkIcon, Loader2, Maximize2, Download, Eye } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { compressImageFile } from '../utils/imageCompressor';
 import { getPersistentItem, setPersistentItem, removePersistentItem } from '../utils/persistentStorage';
@@ -73,7 +73,11 @@ const PRESET_IMAGES = [
 
 const LOCAL_STORAGE_KEY = 'riphah_showcase_items_v3';
 
-export default function ShowcaseCarousel() {
+export interface ShowcaseCarouselProps {
+  isAdmin?: boolean;
+}
+
+export default function ShowcaseCarousel({ isAdmin = false }: ShowcaseCarouselProps) {
   const [items, setItems] = useState<ShowcaseItem[]>(() => {
     try {
       const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -90,6 +94,7 @@ export default function ShowcaseCarousel() {
   });
 
   const [editingItem, setEditingItem] = useState<ShowcaseItem | null>(null);
+  const [viewingFullItem, setViewingFullItem] = useState<ShowcaseItem | null>(null);
   const [previewImage, setPreviewImage] = useState<string>('');
   const [imageUrlInput, setImageUrlInput] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'upload' | 'preset' | 'url'>('upload');
@@ -248,18 +253,21 @@ export default function ShowcaseCarousel() {
             Inspirational Showcases
           </h3>
           <p className="text-slate-400 text-xs mt-1">
-            Explore future alumni coordinates from Riphah programs. Hover card &amp; click <span className="text-blue-300 font-medium">Edit Image</span> to customize any photo.
+            Explore future alumni coordinates from Riphah programs.
+            {isAdmin && <span className="text-blue-300 font-medium ml-1">Hover card &amp; click Edit Image to customize.</span>}
           </p>
         </div>
 
-        <button
-          onClick={handleResetAllShowcases}
-          title="Reset all showcases to default PDF images"
-          className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 hover:text-slate-200 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 transition cursor-pointer"
-        >
-          <RefreshCw size={12} />
-          Reset All
-        </button>
+        {isAdmin && (
+          <button
+            onClick={handleResetAllShowcases}
+            title="Reset all showcases to default PDF images"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 hover:text-slate-200 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 transition cursor-pointer"
+          >
+            <RefreshCw size={12} />
+            Reset All
+          </button>
+        )}
       </div>
 
       {/* 4 Cards Showcase Grid */}
@@ -269,12 +277,16 @@ export default function ShowcaseCarousel() {
             key={item.id}
             className="group relative bg-[#0a0c14] border border-white/10 rounded-2xl overflow-hidden p-3 hover:border-blue-500/40 transition-all duration-300 flex flex-col hover:-translate-y-1 shadow-xl hover:shadow-blue-500/10"
           >
-            {/* Image Container */}
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 group">
+            {/* Image Container - Aspect 3:4 Vertical Portrait */}
+            <div 
+              onClick={() => setViewingFullItem(item)}
+              className="relative aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-white/10 group cursor-pointer"
+              title="Click to view full uncropped photo"
+            >
               <img
                 src={item.imageUrl}
                 alt={item.career}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
                   // Fallback to default PDF image if custom image fails
@@ -284,41 +296,42 @@ export default function ShowcaseCarousel() {
                   }
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/20 to-transparent pointer-events-none"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-transparent to-transparent pointer-events-none"></div>
 
               {/* Year Floating Badge */}
               <div className="absolute top-2.5 left-2.5 bg-[#020408]/85 backdrop-blur-md px-2 py-0.5 rounded text-[9px] font-mono text-blue-400 font-bold border border-blue-900/40 shadow-sm">
                 YEAR {item.year}
               </div>
 
-              {/* Edit Image Action Button (Always available on hover/tap) */}
+              {/* Expand Full Photo Badge (Hover) */}
+              <div className="absolute bottom-2.5 right-2.5 bg-black/70 backdrop-blur-md px-2 py-1 rounded-lg text-[9px] font-mono text-slate-300 opacity-80 group-hover:opacity-100 transition flex items-center gap-1 border border-white/10">
+                <Maximize2 size={10} className="text-blue-400" />
+                <span>FULL VIEW</span>
+              </div>
+
+              {/* Edit Image Action Button */}
               <button
-                onClick={() => handleOpenEdit(item)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenEdit(item);
+                }}
                 id={`edit-showcase-btn-${item.id}`}
-                className="absolute top-2.5 right-2.5 bg-blue-600/90 hover:bg-blue-500 text-white p-1.5 rounded-lg shadow-lg border border-blue-400/40 backdrop-blur-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all cursor-pointer flex items-center gap-1 text-[10px] font-bold px-2"
+                className="absolute top-2.5 right-2.5 bg-blue-600/95 hover:bg-blue-500 text-white p-1.5 rounded-lg shadow-lg border border-blue-400/40 backdrop-blur-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all cursor-pointer flex items-center gap-1 text-[10px] font-bold px-2.5 z-10"
                 title="Edit or Replace Photo"
               >
                 <Edit3 size={12} />
                 <span>Edit Photo</span>
               </button>
-
-              {/* Overlay button on image hover */}
-              <div
-                onClick={() => handleOpenEdit(item)}
-                className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center cursor-pointer pointer-events-auto"
-              >
-                <span className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg border border-blue-300/30 flex items-center gap-1.5 transform scale-95 group-hover:scale-100 transition-transform">
-                  <Camera size={13} />
-                  Change Image
-                </span>
-              </div>
             </div>
 
             {/* Item Info details */}
             <div className="mt-3 flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-slate-100 truncate">
+                  <h4 
+                    onClick={() => setViewingFullItem(item)}
+                    className="text-xs font-bold text-slate-100 truncate cursor-pointer hover:text-blue-400 transition"
+                  >
                     {item.name}
                   </h4>
                   <button
@@ -632,6 +645,99 @@ export default function ShowcaseCarousel() {
                   <Check size={14} />
                   Save Changes
                 </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* FULL UNCROPPED IMAGE LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {viewingFullItem && (
+          <div 
+            onClick={() => setViewingFullItem(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-2xl w-full bg-[#0a0c14] border border-blue-500/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col my-auto"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#070a12]">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold text-blue-400 bg-blue-950/50 border border-blue-800/40 px-2.5 py-1 rounded-full uppercase tracking-widest">
+                    VERIFIED PORTRAIT • YEAR {viewingFullItem.year}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setViewingFullItem(null)}
+                  className="p-1.5 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition cursor-pointer"
+                  title="Close Full Image Viewer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Full Image Display Container (Uncropped, aspect-auto / object-contain) */}
+              <div className="relative w-full bg-[#020408] flex items-center justify-center p-4 min-h-[350px] max-h-[65vh]">
+                <img
+                  src={viewingFullItem.imageUrl}
+                  alt={viewingFullItem.name}
+                  className="max-h-[60vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl border border-white/10"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+
+              {/* Info Footer */}
+              <div className="p-6 bg-[#070a12] border-t border-white/10 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+                      <span>{viewingFullItem.name}</span>
+                      <span className="text-xs font-mono font-normal text-blue-400 border border-blue-900/50 px-2 py-0.5 rounded bg-blue-950/30">
+                        Class of {viewingFullItem.year}
+                      </span>
+                    </h3>
+                    <p className="text-xs font-semibold text-blue-400 mt-0.5">
+                      {viewingFullItem.career} <span className="text-slate-400 font-normal">@{viewingFullItem.workplace}</span>
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => {
+                        const itemToEdit = viewingFullItem;
+                        setViewingFullItem(null);
+                        handleOpenEdit(itemToEdit);
+                      }}
+                      className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/30 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer"
+                    >
+                      <Edit3 size={13} />
+                      <span>Edit Photo</span>
+                    </button>
+
+                    <a
+                      href={viewingFullItem.imageUrl}
+                      download={`${viewingFullItem.name.toLowerCase()}_riphah_future_portrait.jpg`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 px-3 py-2 rounded-xl text-xs font-mono transition cursor-pointer"
+                    >
+                      <Download size={13} />
+                      <span>Download</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="bg-black/40 p-3 rounded-xl border border-white/5 text-xs text-slate-300 italic">
+                  <span className="text-[9px] font-mono font-bold text-slate-400 block not-italic uppercase tracking-wider mb-0.5">
+                    ★ SUPERPOWER STATEMENT
+                  </span>
+                  "{viewingFullItem.superpower}"
+                </div>
               </div>
             </motion.div>
           </div>

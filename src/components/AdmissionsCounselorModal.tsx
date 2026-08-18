@@ -15,6 +15,7 @@ interface AdmissionsCounselorModalProps {
   customApiKey?: string;
   customOpenAiApiKey?: string;
   activeAiService?: 'gemini' | 'openai';
+  isAdmin?: boolean;
 }
 
 interface CounselorMessage {
@@ -50,7 +51,8 @@ export default function AdmissionsCounselorModal({
   onClose,
   customApiKey,
   customOpenAiApiKey,
-  activeAiService
+  activeAiService,
+  isAdmin = false
 }: AdmissionsCounselorModalProps) {
   const [messages, setMessages] = useState<CounselorMessage[]>([]);
   const [inputMessage, setInputMessage] = useState<string>('');
@@ -477,16 +479,18 @@ export default function AdmissionsCounselorModal({
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Edit Counselor Photo Button */}
-            <button
-              onClick={handleOpenEditPhoto}
-              id="edit-counselor-photo-btn"
-              className="flex items-center gap-1.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold transition cursor-pointer shadow-sm"
-              title="Edit or Replace Counselor Photo"
-            >
-              <Camera size={14} />
-              <span className="hidden sm:inline">Edit Photo</span>
-            </button>
+            {/* Edit Counselor Photo Button (Admin only) */}
+            {isAdmin && (
+              <button
+                onClick={handleOpenEditPhoto}
+                id="edit-counselor-photo-btn"
+                className="flex items-center gap-1.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold transition cursor-pointer shadow-sm"
+                title="Edit or Replace Counselor Photo"
+              >
+                <Camera size={14} />
+                <span className="hidden sm:inline">Edit Photo</span>
+              </button>
+            )}
 
             {/* Voice Accent & Language Switcher */}
             <select
