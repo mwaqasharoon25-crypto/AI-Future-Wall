@@ -320,7 +320,7 @@ export default function App() {
 
               {/* Showcase Previews Grid */}
               <div className="py-4">
-                <ShowcaseCarousel isAdmin={isAdmin} />
+                <ShowcaseCarousel />
               </div>
 
               {/* Centered call to action */}
